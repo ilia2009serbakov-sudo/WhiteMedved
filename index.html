@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Детский центр «Белая Медведица» | Пермь</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #18365b;
+      --blue: #438aca;
+      --light-blue: #d7eaff;
+      --yellow: #ffda79;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f9ff;
+      color: var(--navy);
+      font-family: "Nunito", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Общая ширина композиции */
+
+    .container {
+      width: min(1120px, calc(100% - 64px));
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+
+    .header {
+      height: 112px;
+      position: relative;
+      z-index: 5;
+      background: rgba(248, 250, 255, 0.94);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 110px;
+      height: 100px;
+      display: block;
+    }
+
+    .brand-text {
+      font-size: 19px;
+      line-height: 1.15;
+      font-weight: 900;
+      color: #142f53;
+    }
+
+    .brand-text span {
+      display: block;
+      margin-top: 5px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .navigation a {
+      transition: color .2s ease;
+    }
+
+    .navigation a:hover {
+      color: var(--blue);
+    }
+
+    .vk-button {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 18px 8px 9px;
+      border-radius: 35px;
+      background: #dcecff;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background .2s ease;
+    }
+
+    .vk-button:hover {
+      background: #c8e1ff;
+    }
+
+    .vk-logo {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    /* Первый экран */
+
+    .hero {
+      position: relative;
+      min-height: 615px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 12% 15%, #fff8e7 0%, transparent 36%),
+        linear-gradient(110deg, #fffdf9 0%, #f2f9ff 55%, #eaf5ff 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      min-height: 615px;
+      display: grid;
+      grid-template-columns: 47% 53%;
+      align-items: center;
+      padding: 35px 0 70px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      align-self: center;
+      padding: 0 0 0 2px;
+    }
+
+    .hero-title {
+      margin-bottom: 20px;
+      font-family: "Roboto Condensed", sans-serif;
+      font-size: clamp(43px, 4.5vw, 61px);
+      line-height: 1.08;
+      letter-spacing: -.8px;
+      font-weight: 900;
+      color: #17365b;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-highlight {
+      position: relative;
+      display: inline-block;
+      margin: 0 0 22px -7px;
+      padding: 13px 22px;
+      transform: rotate(-1.5deg);
+      background: var(--yellow);
+      border-radius: 13px 22px 14px 19px;
+      color: #172d4a;
+      font-size: clamp(22px, 2.4vw, 30px);
+      line-height: 1.28;
+      font-weight: 900;
+    }
+
+    .hero-highlight::before,
+    .hero-highlight::after {
+      content: "";
+      position: absolute;
+      left: -5px;
+      right: -5px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--yellow);
+      z-index: -1;
+    }
+
+    .hero-highlight::before {
+      top: 5px;
+    }
+
+    .hero-highlight::after {
+      bottom: 5px;
+    }
+
+    .highlight-star {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 1.2em;
+      color: #18365b;
+    }
+
+    .hero-description {
+      max-width: 470px;
+      margin-bottom: 24px;
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 800;
+      color: #18365b;
+    }
+
+    .small-groups {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      margin-top: 25px;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .people-icon {
+      width: 74px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    /* Фотография */
+
+    .hero-visual {
+      position: relative;
+      height: 520px;
+      margin-left: -12px;
+      align-self: center;
+    }
+
+    .hero-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 13%);
+      mask-image: linear-gradient(to right, transparent 0%, black 13%);
+    }
+
+    .photo-decoration {
+      position: absolute;
+      z-index: 2;
+      color: #ffdc72;
+      font-size: 64px;
+      line-height: 1;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .photo-decoration.left {
+      top: 45px;
+      left: 18%;
+      transform: rotate(-22deg);
+    }
+
+    .photo-decoration.right {
+      top: 105px;
+      right: 2%;
+      transform: rotate(20deg);
+    }
+
+    .photo-heart {
+      position: absolute;
+      top: 100px;
+      right: -1%;
+      color: white;
+      font-size: 76px;
+      font-weight: 400;
+      transform: rotate(12deg);
+    }
+
+    /* Карточка направлений */
+
+    .directions {
+      position: relative;
+      z-index: 3;
+      width: min(1120px, calc(100% - 64px));
+      margin: -12px auto 0;
+      padding: 48px 35px 27px;
+      border-radius: 40px;
+      background: white;
+      box-shadow: 0 5px 25px rgba(58, 110, 160, .045);
+    }
+
+    .directions-title {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 34px;
+      border-radius: 40px;
+      background: #cfe5ff;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 900;
+      white-space: nowrap;
+      color: #17365b;
+    }
+
+    .directions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr .82fr;
+      gap: 30px;
+    }
+
+    .direction-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .direction-column:last-child {
+      padding-left: 38px;
+      border-left: 2px solid #d6e0ea;
+    }
+
+    .direction-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 63px;
+    }
+
+    .direction-icon {
+      width: 76px;
+      height: 62px;
+      flex-shrink: 0;
+    }
+
+    .direction-item p {
+      max-width: 230px;
+      font-size: 19px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: #152f53;
+    }
+
+    /* Нижний блок */
+
+    .bottom-info {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, calc(100% - 64px));
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .promise {
+      min-height: 145px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding: 20px 34px;
+      border-radius: 62px;
+      background: #d5e8ff;
+    }
+
+    .no-grades {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 7px solid #f15b60;
+      border-radius: 50%;
+      color: #f15b60;
+      font-family: "Nunito", sans-serif;
+      font-size: 78px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .no-grades::after {
+      content: "";
+      position: absolute;
+      width: 116px;
+      height: 7px;
+      border-radius: 10px;
+      background: #f15b60;
+      transform: rotate(-48deg);
+    }
+
+    .promise-text {
+      font-size: 25px;
+      line-height: 1.3;
+      font-weight: 900;
+      color: #17365b;
+    }
+
+    .underline {
+      display: block;
+      width: 235px;
+      height: 6px;
+      margin: 11px auto 0;
+      border-radius: 50%;
+      background: #ffce4d;
+      transform: rotate(-3deg);
+    }
+
+    .contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #18365b;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 30px;
+      background: #d7eaff;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .contact-link .vk-logo {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Декоративные элементы */
+
+    .stars {
+      position: absolute;
+      z-index: 4;
+      color: #f6c94e;
+      pointer-events: none;
+    }
+
+    .star-one {
+      right: 2%;
+      top: -75px;
+      font-size: 60px;
+      transform: rotate(15deg);
+    }
+
+    .star-two {
+      right: 8%;
+      top: -25px;
+      font-size: 29px;
+      transform: rotate(-12deg);
+    }
+
+    .paw-decoration {
+      position: absolute;
+      right: -24px;
+      top: 10px;
+      width: 72px;
+      height: 72px;
+      opacity: .48;
+    }
+
+    /* Пейзаж внизу */
+
+    .landscape {
+      position: relative;
+      height: 155px;
+      margin-top: -5px;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #f3f8ff 0%, #d9eaff 100%);
+    }
+
+    .hill {
+      position: absolute;
+      bottom: -115px;
+      width: 420px;
+      height: 230px;
+      border-radius: 50% 50% 0 0;
+      background: #c4def9;
+    }
+
+    .hill-one {
+      left: -120px;
+    }
+
+    .hill-two {
+      left: 260px;
+      bottom: -140px;
+      width: 500px;
+      background: #d2e6fc;
+    }
+
+    .hill-three {
+      right: 180px;
+      bottom: -125px;
+      width: 450px;
+      background: #b8d7f7;
+    }
+
+    .hill-four {
+      right: -170px;
+      bottom: -135px;
+      width: 500px;
+      background: #a9cff4;
+    }
+
+    .tree {
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-left: 34px solid transparent;
+      border-right: 34px solid transparent;
+      border-bottom: 85px solid #80addc;
+    }
+
+    .tree::before {
+      content: "";
+      position: absolute;
+      top: 27px;
+      left: -25px;
+      border-left: 25px solid transparent;
+      border-right: 25px solid transparent;
+      border-bottom: 60px solid #80addc;
+    }
+
+    .tree::after {
+      content: "";
+      position: absolute;
+      top: 78px;
+      left: -4px;
+      width: 8px;
+      height: 19px;
+      background: #6f9bc9;
+    }
+
+    .tree-1 { left: 1%; transform: scale(1.2); }
+    .tree-2 { left: 8%; transform: scale(.75); }
+    .tree-3 { right: 3%; transform: scale(1.2); }
+    .tree-4 { right: 10%; transform: scale(.8); }
+
+    .bottom-paw {
+      position: absolute;
+      left: 51%;
+      bottom: 13px;
+      width: 55px;
+      height: 55px;
+      opacity: .45;
+    }
+
+    /* Адаптация */
+
+    @media (max-width: 1000px) {
+      .container,
+      .directions,
+      .bottom-info {
+        width: calc(100% - 44px);
+      }
+
+      .navigation {
+        gap: 18px;
+        font-size: 13px;
+      }
+
+      .brand-logo {
+        width: 80px;
+      }
+
+      .brand-text {
+        font-size: 16px;
+      }
+
+      .brand-text span {
+        font-size: 14px;
+      }
+
+      .hero-title {
+        font-size: 46px;
+      }
+
+      .hero-visual {
+        height: 440px;
+      }
+
+      .direction-item p {
+        font-size: 16px;
+      }
+
+      .direction-icon {
+        width: 58px;
+      }
+
+      .direction-column:last-child {
+        padding-left: 20px;
+      }
+
+      .promise-text {
+        font-size: 20px;
+      }
+
+      .contact-link {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .header {
+        height: auto;
+      }
+
+      .header-inner {
+        min-height: 82px;
+        flex-wrap: wrap;
+        padding: 9px 0;
+        gap: 8px;
+      }
+
+      .brand-logo {
+        width: 58px;
+        height: 62px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-text {
+        font-size: 14px;
+      }
+
+      .brand-text span {
+        font-size: 12px;
+      }
+
+      .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        padding: 7px 0 2px;
+        font-size: 11px;
+      }
+
+      .vk-button {
+        padding: 6px 11px 6px 6px;
+        gap: 7px;
+        font-size: 12px;
+      }
+
+      .vk-logo {
+        width: 32px;
+        height: 32px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding: 40px 0 50px;
+        gap: 22px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: clamp(38px, 9vw, 50px);
+      }
+
+      .hero-highlight {
+        margin-left: 0;
+        font-size: 22px;
+      }
+
+      .hero-description {
+        margin: 0 auto 18px;
+        font-size: 15px;
+      }
+
+      .small-groups {
+        justify-content: center;
+        font-size: 14px;
+      }
+
+      .people-icon {
+        width: 60px;
+      }
+
+      .hero-visual {
+        height: auto;
+        aspect-ratio: 1.1 / 1;
+        margin-left: 0;
+      }
+
+      .hero-photo {
+        -webkit-mask-image: none;
+        mask-image: none;
+        border-radius: 25px;
+        object-fit: cover;
+      }
+
+      .photo-decoration,
+      .photo-heart {
+        display: none;
+      }
+
+      .directions {
+        width: calc(100% - 30px);
+        margin-top: -12px;
+        padding: 42px 18px 23px;
+        border-radius: 27px;
+      }
+
+      .directions-title {
+        top: -25px;
+        padding: 9px 22px;
+        font-size: 21px;
+      }
+
+      .directions-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+
+      .direction-column {
+        gap: 16px;
+      }
+
+      .direction-column:last-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 15px 0 0;
+        border-left: 0;
+        border-top: 1px solid #d6e0ea;
+      }
+
+      .direction-item {
+        gap: 8px;
+        min-height: 55px;
+      }
+
+      .direction-icon {
+        width: 43px;
+        height: 45px;
+      }
+
+      .direction-item p {
+        font-size: 13px;
+      }
+
+      .bottom-info {
+        width: calc(100% - 30px);
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-top: 18px;
+      }
+
+      .promise {
+        min-height: 110px;
+        padding: 15px;
+        gap: 14px;
+        border-radius: 35px;
+      }
+
+      .no-grades {
+        width: 70px;
+        height: 70px;
+        border-width: 5px;
+        font-size: 49px;
+      }
+
+      .no-grades::after {
+        width: 72px;
+        height: 5px;
+      }
+
+      .promise-text {
+        font-size: 16px;
+      }
+
+      .underline {
+        width: 140px;
+      }
+
+      .contacts {
+        padding: 0 8px;
+      }
+
+      .contact-row {
+        font-size: 13px;
+      }
+
+      .contact-link {
+        font-size: 11px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-link .vk-logo {
+        width: 29px;
+        height: 29px;
+      }
+
+      .landscape {
+        height: 105px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .navigation {
+        gap: 12px;
+      }
+
+      .navigation a {
+        font-size: 10px;
+      }
+
+      .directions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .direction-column:last-child {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .direction-item p {
+        font-size: 14px;
+      }
+
+      .promise-text {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SVG логотип VK -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="vk-mark" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="14" fill="#0879E8"/>
+      <path d="M11 16H17C17.5 22 20 25 22 26V16H28V21C30 20.5 32 18 33 16H39C38 20 35 23 32 25C35 27 38 30 40 34H33C31.5 31.5 30 29.5 28 29V34H25C16 34 11.5 27 11 16Z" fill="white"/>
+    </symbol>
+  </svg>
+
+  <!-- ШАПКА -->
+
+  <header class="header">
+    <div class="container header-inner">
+
+      <a href="#" class="brand">
+
+        <svg class="brand-logo" viewBox="0 0 120 110"
+             xmlns="http://www.w3.org/2000/svg" fill="none">
+
+          <path d="M15 47C8 32 12 16 24 11C34 7 42 13 45 23"
+                stroke="#17365B" stroke-width="4" stroke-linecap="round"/>
+
+          <path d="M68 21C71 9 84 5 94 13C103 20 101 34 94 41"
+                stroke="#17365B" stroke-width="4" stroke-linecap="round"/>
+
+          <path d="M14 48C14 26 31 16 54 16C78 16 97 31 97 55V76C97 94 78 103 54 103C29 103 12 89 12 68V48Z"
+                fill="#FFFDF8" stroke="#17365B" stroke-width="4"/>
+
+          <path d="M27 32C20 24 24 17 31 18C38 19 39 27 34 34"
+                fill="#F4C9D0" stroke="#17365B" stroke-width="3"/>
+
+          <path d="M77 31C75 22 83 17 90 22C96 27 91 35 85 39"
+                fill="#F4C9D0" stroke="#17365B" stroke-width="3"/>
+
+          <circle cx="39" cy="51" r="3.5" fill="#17365B"/>
+          <circle cx="68" cy="51" r="3.5" fill="#17365B"/>
+
+          <path d="M39 64C39 57 47 54 54 54C62 54 70 58 70 65C70 73 62 77 54 77C45 77 39 73 39 64Z"
+                fill="white" stroke="#17365B" stroke-width="3"/>
+
+          <ellipse cx="54" cy="62" rx="5" ry="4" fill="#17365B"/>
+
+          <path d="M54 66V71C50 76 44 74 42 70M54 71C59 76 65 73 67 69"
+                stroke="#17365B" stroke-width="2.7" stroke-linecap="round"/>
+
+          <path d="M82 77C93 72 105 78 105 88C105 99 92 103 83 94"
+                fill="#FFFDF8" stroke="#17365B" stroke-width="3.5"/>
+
+          <path d="M20 88C20 78 24 72 30 68"
+                stroke="#17365B" stroke-width="3.5" stroke-linecap="round"/>
+
+        </svg>
+
+        <div class="brand-text">
+          Детский центр<br>
+          «Белая Медведица»
+          <span>Пермь</span>
+        </div>
+
+      </a>
+
+
+      <nav class="navigation">
+        <a href="#about">О центре</a>
+        <a href="#directions">Направления</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#contacts">Отзывы</a>
+      </nav>
+
+
+      <a class="vk-button"
+         href="https://vk.ru/belaya_medvedica59"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <svg class="vk-logo" viewBox="0 0 48 48">
+          <use href="#vk-mark"/>
+        </svg>
+
+        Мы ВКонтакте
+      </a>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
+    <section class="hero" id="about">
+      <div class="container hero-inner">
+
+        <div class="hero-content">
+
+          <h1 class="hero-title">
+            <span>ДЕТСКИЙ ЦЕНТР</span>
+            <span>«БЕЛАЯ МЕДВЕДИЦА»</span>
+            <span>| ПЕРМЬ</span>
+          </h1>
+
+          <div class="hero-highlight">
+            Верим в потенциал<br>
+            каждого ребенка!
+            <span class="highlight-star">☆</span>
+          </div>
+
+          <p class="hero-description">
+            Уютный детский развивающий центр.
+            Наша миссия показать детям, что учиться
+            это интересно и увлекательно!
+          </p>
+
+          <div class="small-groups">
+
+            <svg class="people-icon" viewBox="0 0 80 55"
+                 xmlns="http://www.w3.org/2000/svg">
+
+              <circle cx="17" cy="12" r="9" fill="#438ACB"/>
+              <circle cx="40" cy="9" r="10" fill="#438ACB"/>
+              <circle cx="63" cy="12" r="9" fill="#438ACB"/>
+
+              <path d="M2 36C2 25 9 21 17 21C25 21 31 26 31 37V46H2V36Z"
+                    fill="#438ACB"/>
+
+              <path d="M22 33C22 20 30 17 40 17C50 17 58 22 58 34V49H22V33Z"
+                    fill="#438ACB"/>
+
+              <path d="M49 36C49 25 55 21 63 21C71 21 78 25 78 36V46H49V36Z"
+                    fill="#438ACB"/>
+
+            </svg>
+
+            <p>
+              Работаем<br>
+              в малых группах
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+          <img
+            class="hero-photo"
+            src="children-bear.png"
+            alt="Дети с большим белым плюшевым медведем"
+          >
+
+          <span class="photo-decoration left">〃</span>
+          <span class="photo-decoration right">〃</span>
+          <span class="photo-heart">♡</span>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- НАПРАВЛЕНИЯ -->
+
+    <section class="directions" id="directions">
+
+      <h2 class="directions-title">Наши направления:</h2>
+
+      <div class="directions-grid">
+
+        <!-- Первая колонка -->
+
+        <div class="direction-column">
+
+          <div class="direction-item">
+
+            <svg class="direction-icon" viewBox="0 0 80 65">
+              <path d="M5 18L40 3L75 18L40 34L5 18Z" fill="#174B87"/>
+              <path d="M15 24V43C27 53 53 53 65 43V24L40 36L15 24Z" fill="#2879BD"/>
+              <path d="M40 34V48" stroke="#174B87" stroke-width="3"/>
+              <path d="M12 20V43" stroke="#174B87" stroke-width="3"/>
+              <path d="M12 43L8 54H16L12 43Z" fill="#F5C94F"/>
+              <circle cx="40" cy="18" r="3" fill="#FFDA75"/>
+            </svg>
+
+            <p>Психологическая<br>готовность к школе</p>
+          </div>
+
+
+          <div class="direction-item">
+
+            <svg class="direction-icon" viewBox="0 0 80 65">
+              <path d="M8 9C20 4 31 7 40 13V57C30 51 18 49 8 54V9Z"
+                    fill="#F6C34D"/>
+              <path d="M72 9C60 4 49 7 40 13V57C50 51 62 49 72 54V9Z"
+                    fill="#FFD976"/>
+              <path d="M40 13V57" stroke="#E8A92F" stroke-width="3"/>
+              <path d="M16 19C23 17 29 19 34 22M16 29C23 27 29 29 34 32M16 39C23 37 29 39 34 42"
+                    stroke="white" stroke-width="3" stroke-linecap="round"/>
+              <path d="M64 19C57 17 51 19 46 22M64 29C57 27 51 29 46 32M64 39C57 37 51 39 46 42"
+                    stroke="white" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+
+            <p>Обучение чтению,<br>счёту, письму</p>
+          </div>
+
+
+          <div class="direction-item">
+
+            <svg class="direction-icon" viewBox="0 0 80 65">
+              <circle cx="40" cy="32" r="28" fill="#64B6DC"/>
+              <path d="M26 10L35 13L38 23L31 28L28 37L20 34L17 23L21 16Z"
+                    fill="#62B86B"/>
+              <path d="M48 9L58 13L61 23L54 29L49 25L43 17Z"
+                    fill="#62B86B"/>
+              <path d="M44 34L55 33L59 42L51 50L43 48L38 40Z"
+                    fill="#62B86B"/>
+              <path d="M19 42L27 39L33 48L29 56L20 52Z"
+                    fill="#62B86B"/>
+            </svg>
+
+            <p>Формирование представления<br>об окружающем мире</p>
+          </div>
+
+        </div>
+
+
+        <!-- Вторая колонка -->
+
+        <div class="direction-column">
+
+          <div class="direction-item">
+
+            <svg class="direction-icon" viewBox="0 0 80 65">
+              <path d="M5 25L40 2L75 25L68 33L40 14L12 33L5 25Z"
+                    fill="#F5A900"/>
+              <path d="M15 29L40 12L65 29V59H15V29Z"
+                    fill="#F5B51B"/>
+              <path d="M33 59V39C33 31 47 31 47 39V59"
+                    fill="#FFF5D9"/>
+            </svg>
+
+            <p>Помощь с выполнением<br>домашнего задания</p>
+          </div>
+
+
+          <div class="direction-item">
+
+            <svg class="direction-icon" viewBox="0 0 80 65">
+              <path d="M13 46C9 35 16 23 28 20L55 12L62 21L37 39C27 47 20 54 13 46Z"
+                    fill="#F6C64C"/>
+              <path d="M53 14L64 4L70 10L61 21"
+                    fill="#E5A62D"/>
+              <circle cx="25" cy="29" r="4" fill="#438ACB"/>
+              <circle cx="39" cy="23" r="4" fill="#E85D6A"/>
+              <circle cx="48" cy="34" r="4" fill="#7ABF70"/>
+              <circle cx="29" cy="43" r="4" fill="#E98C45"/>
+            </svg>
+
+            <p>Рисование<br>и лепка</p>
+          </div>
+
+
+          <div class="direction-item">
+
+            <svg class="direction-icon" viewBox="0 0 80 65">
+              <path d="M6 57L11 38L20 31L26 39L32 25L41 33L47 20L57 31L65 26L75 57H6Z"
+                    fill="#F4C35B"/>
+              <path d="M21 57V42H31V57M42 57V38H53V57"
+                    fill="#EAA72D"/>
+              <path d="M29 25L35 13L41 25M48 19L53 7L59 19"
+                    fill="#F5CE78"/>
+            </svg>
+
+            <p>Песочная терапия</p>
+          </div>
+
+        </div>
+
+
+        <!-- Третья колонка -->
+
+        <div class="direction-column">
+
+          <div class="direction-item">
+
+            <svg class="direction-icon" viewBox="0 0 80 65">
+              <path d="M40 56V31" stroke="#8A5D35" stroke-width="5" stroke-linecap="round"/>
+              <path d="M40 34C17 34 12 20 12 12C31 10 40 19 40 34Z"
+                    fill="#6BAF47"/>
+              <path d="M40 34C41 13 54 7 70 11C69 29 56 36 40 34Z"
+                    fill="#83C55C"/>
+              <path d="M40 30C38 17 32 8 24 5"
+                    stroke="#4E9D50" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 30C48 17 57 13 65 12"
+                    stroke="#4E9D50" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 58H56" stroke="#A66D3C" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+
+            <p>Раннее<br>развитие</p>
+          </div>
+
+
+          <div class="direction-item">
+
+            <svg class="direction-icon" viewBox="0 0 80 65">
+              <rect x="7" y="7" width="66" height="51" rx="5" fill="#F3F4F7"/>
+              <path d="M40 7H73V58H40V7Z" fill="#E84B52"/>
+              <path d="M7 7H73V58H7V7Z" fill="#3977B9"/>
+              <path d="M7 7L73 58M73 7L7 58" stroke="white" stroke-width="13"/>
+              <path d="M7 7L73 58M73 7L7 58" stroke="#E84B52" stroke-width="5"/>
+              <path d="M40 7V58M7 32H73" stroke="white" stroke-width="17"/>
+              <path d="M40 7V58M7 32H73" stroke="#E84B52" stroke-width="8"/>
+            </svg>
+
+            <p>Английский<br>язык</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <span class="stars star-one">☆</span>
+      <span class="stars star-two">★</span>
+
+    </section>
+
+
+    <!-- ОБЕЩАНИЕ И КОНТАКТЫ -->
+
+    <section class="bottom-info" id="advantages">
+
+      <div class="promise">
+
+        <div class="no-grades">2</div>
+
+        <div class="promise-text">
+          Мы не ставим двоек,<br>
+          разрешаем ошибаться и задавать вопросы!
+          <span class="underline"></span>
+        </div>
+
+      </div>
+
+
+      <div class="contacts" id="contacts">
+
+        <div class="contact-row">
+
+          <svg class="contact-icon" viewBox="0 0 50 50">
+            <circle cx="25" cy="20" r="17" fill="#438ACA"/>
+            <path d="M25 47L12 24H38L25 47Z" fill="#438ACA"/>
+            <circle cx="25" cy="20" r="6" fill="white"/>
+          </svg>
+
+          <p>
+            улица Стахановская 40а,<br>
+            Пермь
+          </p>
+
+        </div>
+
+
+        <div class="contact-row">
+
+          <a class="contact-link"
+             href="https://vk.ru/belaya_medvedica59"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <svg class="vk-logo" viewBox="0 0 48 48">
+              <use href="#vk-mark"/>
+            </svg>
+
+            https://vk.ru/belaya_medvedica59
+
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- Лапка -->
+
+      <svg class="paw-decoration" viewBox="0 0 80 80" fill="#A9CEF2">
+        <ellipse cx="39" cy="52" rx="19" ry="15"/>
+        <ellipse cx="15" cy="28" rx="8" ry="12" transform="rotate(-25 15 28)"/>
+        <ellipse cx="34" cy="15" rx="8" ry="12"/>
+        <ellipse cx="54" cy="19" rx="8" ry="12" transform="rotate(18 54 19)"/>
+        <ellipse cx="68" cy="37" rx="8" ry="12" transform="rotate(35 68 37)"/>
+      </svg>
+
+    </section>
+
+  </main>
+
+
+  <!-- НИЖНИЙ ДЕКОР -->
+
+  <div class="landscape">
+
+    <div class="hill hill-one"></div>
+    <div class="hill hill-two"></div>
+    <div class="hill hill-three"></div>
+    <div class="hill hill-four"></div>
+
+    <div class="tree tree-1"></div>
+    <div class="tree tree-2"></div>
+    <div class="tree tree-3"></div>
+    <div class="tree tree-4"></div>
+
+    <svg class="bottom-paw" viewBox="0 0 80 80" fill="#8CB7E5">
+      <ellipse cx="40" cy="53" rx="18" ry="14"/>
+      <ellipse cx="17" cy="29" rx="7" ry="11" transform="rotate(-25 17 29)"/>
+      <ellipse cx="35" cy="16" rx="7" ry="11"/>
+      <ellipse cx="54" cy="19" rx="7" ry="11" transform="rotate(18 54 19)"/>
+      <ellipse cx="68" cy="37" rx="7" ry="11" transform="rotate(35 68 37)"/>
+    </svg>
+
+  </div>
+
+</body>
+</html>
